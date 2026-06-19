@@ -361,7 +361,7 @@ export default function Portfolio() {
                   <div className="flex items-center space-x-3">
                     <Mail className="w-5 h-5 text-primary flex-shrink-0" />
                     <span className="text-sm sm:text-base break-all">
-                      figo.devtech@gmail.com
+                      contato@figosoftwares.com.br
                     </span>
                   </div>
                   <div className="flex items-center space-x-3">
@@ -418,7 +418,19 @@ export default function Portfolio() {
               </div>
               <span className="text-xl font-bold text-foreground">FIGO</span>
             </div>
-            <div className="flex items-center space-x-4 sm:space-x-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6">
+              <a
+                href="/politica-de-privacidade"
+                className="text-muted-foreground hover:text-primary transition-colors text-sm sm:text-base"
+              >
+                Privacidade
+              </a>
+              <a
+                href="/exclusao-de-dados"
+                className="text-muted-foreground hover:text-primary transition-colors text-sm sm:text-base"
+              >
+                Exclusão de Dados
+              </a>
               {/* <a
                 href="#"
                 className="text-muted-foreground hover:text-primary transition-colors text-sm sm:text-base"
