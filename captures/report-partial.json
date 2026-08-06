@@ -1,0 +1,9 @@
+[
+  {
+    "module": "Acompanhamento Financeiro",
+    "requestedPath": "/acompanhamento-financeiro",
+    "finalUrl": "http://127.0.0.1:3100/acompanhamento-financeiro",
+    "status": "captured",
+    "file": "artifacts\\captures\\acompanhamento-financeiro.png"
+  }
+]

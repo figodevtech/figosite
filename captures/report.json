@@ -1,0 +1,232 @@
+[
+  {
+    "module": "Execução",
+    "requestedPath": "/execucao",
+    "finalUrl": "http://localhost:3100/login?callbackUrl=%2Fdashboard",
+    "status": "unauthorized"
+  },
+  {
+    "module": "Dashboard",
+    "requestedPath": "/dashboard",
+    "finalUrl": "http://127.0.0.1:3100/dashboard",
+    "status": "captured",
+    "file": "artifacts\\captures\\dashboard.png"
+  },
+  {
+    "module": "Clientes",
+    "requestedPath": "/clientes",
+    "finalUrl": "http://127.0.0.1:3100/clientes",
+    "status": "captured",
+    "file": "artifacts\\captures\\clientes.png"
+  },
+  {
+    "module": "Ordens de Serviço",
+    "requestedPath": "/ordens",
+    "finalUrl": "http://127.0.0.1:3100/ordens",
+    "status": "captured",
+    "file": "artifacts\\captures\\ordens.png"
+  },
+  {
+    "module": "Agendamentos",
+    "requestedPath": "/agendamentos",
+    "finalUrl": "http://127.0.0.1:3100/agendamentos",
+    "status": "captured",
+    "file": "artifacts\\captures\\agendamentos.png"
+  },
+  {
+    "module": "Veículos",
+    "requestedPath": "/veiculos",
+    "finalUrl": "http://127.0.0.1:3100/veiculos",
+    "status": "captured",
+    "file": "artifacts\\captures\\veiculos.png"
+  },
+  {
+    "module": "Desmanche",
+    "requestedPath": "/desmanche",
+    "finalUrl": "http://127.0.0.1:3100/desmanche",
+    "status": "captured",
+    "file": "artifacts\\captures\\desmanche.png"
+  },
+  {
+    "module": "Estoque - Produtos",
+    "requestedPath": "/estoque",
+    "finalUrl": "http://127.0.0.1:3100/estoque",
+    "status": "captured",
+    "file": "artifacts\\captures\\estoque-produtos.png"
+  },
+  {
+    "module": "Estoque - Uso e Consumo",
+    "requestedPath": "/estoque/uso-consumo",
+    "finalUrl": "http://127.0.0.1:3100/estoque/uso-consumo",
+    "status": "captured",
+    "file": "artifacts\\captures\\estoque-uso-consumo.png"
+  },
+  {
+    "module": "Etiquetas",
+    "requestedPath": "/etiquetas",
+    "finalUrl": "http://127.0.0.1:3100/etiquetas",
+    "status": "captured",
+    "file": "artifacts\\captures\\etiquetas.png"
+  },
+  {
+    "module": "Estoque - Movimentação",
+    "requestedPath": "/estoque/movimentacao",
+    "finalUrl": "http://127.0.0.1:3100/estoque/movimentacao",
+    "status": "captured",
+    "file": "artifacts\\captures\\estoque-movimentacao.png"
+  },
+  {
+    "module": "Consulta de Etiqueta",
+    "requestedPath": "/etiquetas/registrar",
+    "finalUrl": "http://127.0.0.1:3100/etiquetas/registrar",
+    "status": "captured",
+    "file": "artifacts\\captures\\consulta-etiqueta.png"
+  },
+  {
+    "module": "Histórico de Estoque",
+    "requestedPath": "/estoque/historico",
+    "finalUrl": "http://127.0.0.1:3100/estoque/historico",
+    "status": "captured",
+    "file": "artifacts\\captures\\estoque-historico.png"
+  },
+  {
+    "module": "Histórico de Vendas",
+    "requestedPath": "/historicovendas",
+    "finalUrl": "http://127.0.0.1:3100/historicovendas",
+    "status": "captured",
+    "file": "artifacts\\captures\\vendas-historico.png"
+  },
+  {
+    "module": "Ponto de Venda",
+    "requestedPath": "/pdv",
+    "finalUrl": "http://127.0.0.1:3100/pdv",
+    "status": "captured",
+    "file": "artifacts\\captures\\pdv.png"
+  },
+  {
+    "module": "Marketplace",
+    "requestedPath": "/marketplace",
+    "finalUrl": "http://127.0.0.1:3100/marketplace",
+    "status": "captured",
+    "file": "artifacts\\captures\\marketplace.png"
+  },
+  {
+    "module": "Fluxo de Caixa",
+    "requestedPath": "/fluxodecaixa",
+    "finalUrl": "http://127.0.0.1:3100/fluxodecaixa",
+    "status": "captured",
+    "file": "artifacts\\captures\\fluxo-de-caixa.png"
+  },
+  {
+    "module": "Bancos",
+    "requestedPath": "/bancos",
+    "finalUrl": "http://127.0.0.1:3100/bancos",
+    "status": "captured",
+    "file": "artifacts\\captures\\bancos.png"
+  },
+  {
+    "module": "Fiscal",
+    "requestedPath": "/fiscal",
+    "finalUrl": "http://127.0.0.1:3100/fiscal",
+    "status": "captured",
+    "file": "artifacts\\captures\\fiscal.png"
+  },
+  {
+    "module": "Pagamento de Ordens",
+    "requestedPath": "/pagamentodeordens",
+    "finalUrl": "http://127.0.0.1:3100/pagamentodeordens",
+    "status": "captured",
+    "file": "artifacts\\captures\\pagamento-ordens.png"
+  },
+  {
+    "module": "Pagamento de Vendas",
+    "requestedPath": "/pagamentodevendas",
+    "finalUrl": "http://127.0.0.1:3100/pagamentodevendas",
+    "status": "captured",
+    "file": "artifacts\\captures\\pagamento-vendas.png"
+  },
+  {
+    "module": "Acompanhamento Financeiro",
+    "requestedPath": "/acompanhamento-financeiro",
+    "finalUrl": "http://127.0.0.1:3100/acompanhamento-financeiro",
+    "status": "captured",
+    "file": "artifacts\\captures\\acompanhamento-financeiro.png"
+  },
+  {
+    "module": "DRE",
+    "requestedPath": "/dre",
+    "finalUrl": "http://127.0.0.1:3100/dre",
+    "status": "captured",
+    "file": "artifacts\\captures\\dre.png"
+  },
+  {
+    "module": "Acompanhamento",
+    "requestedPath": "/acompanhamento",
+    "finalUrl": "http://127.0.0.1:3100/acompanhamento",
+    "status": "captured",
+    "file": "artifacts\\captures\\acompanhamento.png"
+  },
+  {
+    "module": "Relatórios",
+    "requestedPath": "/relatorios",
+    "finalUrl": "http://127.0.0.1:3100/relatorios",
+    "status": "captured",
+    "file": "artifacts\\captures\\relatorios.png"
+  },
+  {
+    "module": "Plano",
+    "requestedPath": "/plano",
+    "finalUrl": "http://127.0.0.1:3100/plano",
+    "status": "captured",
+    "file": "artifacts\\captures\\plano.png"
+  },
+  {
+    "module": "Configurações Gerais",
+    "requestedPath": "/configuracoes/geral",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/geral",
+    "status": "captured",
+    "file": "artifacts\\captures\\configuracoes-geral.png"
+  },
+  {
+    "module": "Configurações Fiscais",
+    "requestedPath": "/configuracoes/fiscal-pagamentos",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/fiscal-pagamentos",
+    "status": "captured",
+    "file": "artifacts\\captures\\configuracoes-fiscal.png"
+  },
+  {
+    "module": "Configurações de Tipos",
+    "requestedPath": "/configuracoes/tipos",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/tipos",
+    "status": "captured",
+    "file": "artifacts\\captures\\configuracoes-tipos.png"
+  },
+  {
+    "module": "Perfis e Permissões",
+    "requestedPath": "/configuracoes/perfis",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/perfis",
+    "status": "captured",
+    "file": "artifacts\\captures\\perfis-permissoes.png"
+  },
+  {
+    "module": "Usuários",
+    "requestedPath": "/usuarios",
+    "finalUrl": "http://127.0.0.1:3100/usuarios",
+    "status": "captured",
+    "file": "artifacts\\captures\\usuarios.png"
+  },
+  {
+    "module": "Configuração de Checklist",
+    "requestedPath": "/configuracoes/checklist",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/checklist",
+    "status": "captured",
+    "file": "artifacts\\captures\\configuracoes-checklist.png"
+  },
+  {
+    "module": "Auditoria",
+    "requestedPath": "/configuracoes/auditoria",
+    "finalUrl": "http://127.0.0.1:3100/configuracoes/auditoria",
+    "status": "captured",
+    "file": "artifacts\\captures\\auditoria.png"
+  }
+]
