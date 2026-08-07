@@ -64,7 +64,7 @@ const projects = [
     company: "Gestão para oficinas",
     description:
       "Uma operação completa, da entrada do veículo ao financeiro, com ordens de serviço, estoque, clientes e indicadores.",
-    image: "/demir-dashboard.png",
+    image: "/images/solutions/atlas/screens/dashboard.png",
     href: "https://atlas.figosoftwares.com.br",
     accent: "violet",
     tags: ["Produto FIGO", "ERP", "Em evolução"],

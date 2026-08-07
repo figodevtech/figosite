@@ -641,7 +641,7 @@
 
 .projects-carousel-track .project-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(19rem, 0.88fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 0.8fr);
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -650,7 +650,7 @@
   display: flex;
   min-height: 100%;
   align-items: center;
-  padding: 7%;
+  padding: 3.5%;
 }
 
 .projects-carousel-track .project-browser {
@@ -1034,7 +1034,7 @@ a.footer-link:hover { color: #5b21b6; }
 
   .projects-carousel-track .project-visual {
     min-height: auto;
-    padding: 9% 7% 0;
+    padding: 4% 3% 0;
   }
 
   .projects-carousel-track .project-browser {
@@ -1186,7 +1186,7 @@ a.footer-link:hover { color: #5b21b6; }
   }
   .projects-carousel-track .project-visual {
     min-height: auto;
-    padding: 9% 7% 0;
+    padding: 4% 3% 0;
   }
   .projects-carousel-track .project-browser {
     border-radius: 14px 14px 0 0;

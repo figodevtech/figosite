@@ -56,6 +56,10 @@ const clients = [
     name: "Demir Diesel",
     logo: "/images/solutions/atlas/clients/demir-diesel.png",
   },
+  {
+    name: "Garage Premium",
+    logo: "/images/solutions/atlas/clients/garage-premium.png",
+  },
 ];
 
 const supportItems = [
@@ -426,7 +430,7 @@ export default function Home() {
             <h2 className="mt-4 text-3xl font-extrabold tracking-normal sm:text-5xl">Oficinas parceiras</h2>
           </ScrollReveal>
 
-          <div className="mx-auto mt-12 grid max-w-3xl justify-center gap-4 sm:grid-cols-2">
+          <div className="mx-auto mt-12 grid max-w-5xl justify-center gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {clients.map((client, index) => (
               <ScrollReveal key={client.name} delay={(index % 6) * 60}>
                 <div className="client-logo-card">
