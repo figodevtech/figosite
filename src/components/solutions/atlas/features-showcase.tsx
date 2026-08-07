@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   BarChart3,
@@ -18,11 +18,13 @@ import {
   PackageCheck,
   ShoppingBag,
   UsersRound,
+  X,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -143,6 +145,9 @@ export function FeaturesShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = features[activeIndex];
   const [carouselIndex, setCarouselIndex] = useState(activeIndex);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const swipeStartX = useRef<number | null>(null);
+  const preventDialogOpen = useRef(false);
 
   useEffect(() => {
     const preloadTimer = window.setTimeout(() => {
@@ -161,6 +166,24 @@ export function FeaturesShowcase() {
 
   const showNextFeature = () => {
     setActiveIndex((current) => (current === features.length - 1 ? 0 : current + 1));
+  };
+
+  const handlePreviewPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    swipeStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePreviewPointerUp = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (swipeStartX.current === null) return;
+
+    const distance = event.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+
+    if (Math.abs(distance) < 48) return;
+
+    preventDialogOpen.current = true;
+    if (distance > 0) showPreviousFeature();
+    else showNextFeature();
   };
 
   return (
@@ -247,13 +270,23 @@ export function FeaturesShowcase() {
             </div>
 
             <div className="feature-device-wrap">
-              <Dialog>
+              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
                   <button
                     type="button"
                     className="feature-device group text-left"
-                    onClick={() => setCarouselIndex(activeIndex)}
-                    aria-label="Abrir galeria de telas"
+                    onPointerDown={handlePreviewPointerDown}
+                    onPointerUp={handlePreviewPointerUp}
+                    onPointerCancel={() => { swipeStartX.current = null; }}
+                    onClick={(event) => {
+                      if (preventDialogOpen.current) {
+                        event.preventDefault();
+                        preventDialogOpen.current = false;
+                        return;
+                      }
+                      setCarouselIndex(activeIndex);
+                    }}
+                    aria-label="Arraste para navegar pelos módulos ou toque para abrir a galeria"
                   >
                     <div className="feature-device-top">
                       <span />
@@ -300,6 +333,7 @@ function FeatureCarousel({
 }) {
   const feature = features[activeIndex];
   const Icon = feature.icon;
+  const swipeStartX = useRef<number | null>(null);
 
   const goToPrevious = () => {
     setActiveIndex((current) => (current === 0 ? features.length - 1 : current - 1));
@@ -309,11 +343,41 @@ function FeatureCarousel({
     setActiveIndex((current) => (current === features.length - 1 ? 0 : current + 1));
   };
 
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    swipeStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (swipeStartX.current === null) return;
+
+    const distance = event.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+
+    if (Math.abs(distance) < 48) return;
+    if (distance > 0) goToPrevious();
+    else goToNext();
+  };
+
   return (
-    <DialogContent className="max-h-[96vh] w-[calc(100vw-1rem)] max-w-[min(98vw,1680px)] overflow-hidden rounded-2xl sm:w-[calc(100vw-2rem)] sm:rounded-3xl">
+    <DialogContent showCloseButton={false} className="max-h-[96vh] w-[calc(100vw-1rem)] max-w-[min(98vw,1680px)] overflow-hidden rounded-2xl border-0 sm:w-[calc(100vw-2rem)] sm:rounded-3xl">
+      <DialogClose asChild>
+        <button
+          type="button"
+          className="absolute right-3 top-3 z-30 grid size-11 touch-manipulation place-items-center rounded-full bg-white text-[#20123a] shadow-xl transition hover:scale-105 sm:right-4 sm:top-4"
+          aria-label="Fechar galeria"
+        >
+          <X className="size-5" />
+        </button>
+      </DialogClose>
       <div className="grid max-h-[96vh] overflow-y-auto lg:grid-cols-[minmax(0,1.45fr)_minmax(380px,0.55fr)]">
         <div className="bg-[#151022] p-4 sm:p-6">
-          <div className="relative aspect-[8/5] overflow-hidden rounded-xl bg-[#f5f3fb] sm:rounded-2xl">
+          <div
+            className="feature-carousel-image relative aspect-[8/5] overflow-hidden rounded-xl bg-[#f5f3fb] sm:rounded-2xl"
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => { swipeStartX.current = null; }}
+          >
             <FeatureScreen
               key={feature.image}
               src={feature.image}
@@ -414,6 +478,7 @@ function FeatureScreen({
         sizes={sizes}
         unoptimized
         priority={priority}
+        draggable={false}
         onLoad={() => setLoaded(true)}
         className={cn(className, "feature-loaded-image", loaded && "is-loaded")}
       />

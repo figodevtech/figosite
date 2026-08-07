@@ -203,6 +203,23 @@
     border-radius: 1.5rem;
     background: #f5f3fb;
     box-shadow: 0 28px 70px rgba(48, 31, 87, 0.22);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .feature-device:active {
+    cursor: grabbing;
+  }
+
+  .feature-carousel-image {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .feature-carousel-image:active {
+    cursor: grabbing;
   }
 
   .feature-device-top {
@@ -956,6 +973,17 @@
     padding: 14px;
     background: #4d28ad;
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .features-mobile-select [data-slot="select-trigger"] {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(24, 12, 57, 0.18);
+  }
+
+  .features-mobile-select [data-slot="select-trigger"]:hover,
+  .features-mobile-select [data-slot="select-trigger"][data-state="open"] {
+    background: rgba(255, 255, 255, 0.18);
   }
 
   .features-sidebar {
