@@ -171,9 +171,35 @@ const faqs = [
   },
 ];
 
+const atlasSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://atlas.figosoftwares.com.br/#software",
+  name: "Atlas ERP",
+  url: "https://atlas.figosoftwares.com.br",
+  image: "https://atlas.figosoftwares.com.br/images/solutions/atlas/screens/dashboard.png",
+  description:
+    "Sistema ERP para oficinas mecânicas e auto centers com ordens de serviço, estoque, financeiro, fiscal, clientes e veículos.",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Sistema ERP para oficinas mecânicas",
+  operatingSystem: "Web",
+  browserRequirements: "Requer navegador com acesso à internet",
+  inLanguage: "pt-BR",
+  provider: {
+    "@type": "Organization",
+    "@id": "https://figosoftwares.com.br/#organization",
+    name: "FIGO Softwares",
+    url: "https://figosoftwares.com.br",
+  },
+};
+
 export default function Home() {
   return (
     <main className="atlas-landing min-h-screen overflow-hidden bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(atlasSchema) }}
+      />
       <section id="inicio" className="atlas-hero-section relative overflow-hidden">
         <div className="atlas-hero-grid-bg" />
         <div className="atlas-hero-aurora atlas-hero-aurora-one" />

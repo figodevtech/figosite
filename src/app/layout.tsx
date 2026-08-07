@@ -4,11 +4,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://figosoftwares.com.br"),
   title: {
-    default: "FIGO Softwares | Sistemas que movem negócios",
+    default: "FIGO Softwares | Desenvolvimento de sistemas sob medida",
     template: "%s | FIGO Softwares",
   },
   description:
-    "Sistemas sob medida, produtos digitais, dashboards e experiências web desenvolvidos para operações que querem crescer.",
+    "Desenvolvimento de sistemas, ERPs, dashboards e experiências web sob medida para empresas que querem organizar a operação e crescer.",
+  applicationName: "FIGO Softwares",
+  authors: [{ name: "FIGO Softwares", url: "https://figosoftwares.com.br" }],
+  creator: "FIGO Softwares",
+  publisher: "FIGO Softwares",
+  category: "Tecnologia e desenvolvimento de software",
   alternates: {
     canonical: "/",
   },
@@ -20,11 +25,27 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
   openGraph: {
-    title: "FIGO Softwares | Sistemas que movem negócios",
+    title: "FIGO Softwares | Desenvolvimento de sistemas sob medida",
     description:
-      "Criamos produtos digitais que organizam operações, simplificam decisões e acompanham o crescimento do seu negócio.",
+      "Criamos sistemas, ERPs, dashboards e produtos digitais que organizam operações e acompanham o crescimento do seu negócio.",
+    url: "https://figosoftwares.com.br",
+    siteName: "FIGO Softwares",
     type: "website",
     locale: "pt_BR",
+    images: [
+      {
+        url: "/figo-logo.png",
+        width: 1024,
+        height: 1024,
+        alt: "FIGO Softwares",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FIGO Softwares | Desenvolvimento de sistemas sob medida",
+    description: "Sistemas, ERPs, dashboards e produtos digitais desenvolvidos para empresas que querem crescer.",
+    images: ["/figo-logo.png"],
   },
 };
 

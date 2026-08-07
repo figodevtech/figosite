@@ -147,23 +147,39 @@ const process = [
 const whatsappUrl =
   "https://wa.me/5583991778096?text=Olá!%20Quero%20conversar%20sobre%20um%20projeto%20digital.";
 
-const organizationSchema = {
+const homeSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "FIGO Softwares",
-  url: "https://figosoftwares.com.br",
-  logo: "https://figosoftwares.com.br/figo-logo.png",
-  email: "contato@figosoftwares.com.br",
-  telephone: "+55-83-99177-8096",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "João Pessoa",
-    addressRegion: "PB",
-    addressCountry: "BR",
-  },
-  sameAs: [
-    "https://www.instagram.com/figosoftwares/",
-    "https://github.com/figodevtech/",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://figosoftwares.com.br/#organization",
+      name: "FIGO Softwares",
+      url: "https://figosoftwares.com.br",
+      logo: "https://figosoftwares.com.br/figo-logo.png",
+      email: "contato@figosoftwares.com.br",
+      telephone: "+55-83-99177-8096",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "João Pessoa",
+        addressRegion: "PB",
+        addressCountry: "BR",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+55-83-99177-8096",
+        contactType: "sales",
+        availableLanguage: "Portuguese",
+      },
+      sameAs: ["https://www.instagram.com/figosoftwares/"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://figosoftwares.com.br/#website",
+      url: "https://figosoftwares.com.br",
+      name: "FIGO Softwares",
+      inLanguage: "pt-BR",
+      publisher: { "@id": "https://figosoftwares.com.br/#organization" },
+    },
   ],
 };
 
@@ -172,7 +188,7 @@ export default function Portfolio() {
     <main className="figo-home min-h-screen overflow-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
       />
       <SiteHeader whatsappUrl={whatsappUrl} />
 
