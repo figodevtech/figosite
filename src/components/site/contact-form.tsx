@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-export function FigoContactForm() {
+export function FigoContactForm({ origem = "Site institucional", heading = "Envie sua ideia" }: { origem?: string; heading?: string } = {}) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -29,7 +29,7 @@ export function FigoContactForm() {
           email: String(formData.get("email") || ""),
           whatsapp: String(formData.get("whatsapp") || ""),
           mensagem: String(formData.get("mensagem") || ""),
-          origem: "Site institucional",
+          origem,
         }),
       });
 
@@ -52,7 +52,7 @@ export function FigoContactForm() {
           <Mail className="size-5" />
         </span>
         <div>
-          <h3 className="font-black text-[#1d1528]">Envie sua ideia</h3>
+          <h3 className="font-black text-[#1d1528]">{heading}</h3>
           <p className="text-sm text-[#554866]">Retornaremos pelo e-mail ou WhatsApp.</p>
         </div>
       </div>

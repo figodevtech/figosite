@@ -11,6 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: "https://figosoftwares.com.br/solucoes/concessionaria",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {url:"https://figosoftwares.com.br/solucoes/barberapp",lastModified,changeFrequency:"monthly",priority:0.8},
+    {
       url: "https://figosoftwares.com.br/politica-de-privacidade",
       lastModified,
       changeFrequency: "yearly",

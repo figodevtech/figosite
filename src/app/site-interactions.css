@@ -1,0 +1,9 @@
+/* Side navigation stays adjacent to the carousel rather than above it. */
+.projects-carousel-stage { position:relative; }
+.projects-carousel-controls { position:absolute; inset:0; pointer-events:none; z-index:5; }
+.projects-carousel-controls .carousel-arrow { pointer-events:auto; position:absolute; top:50%; width:48px; height:48px; transform:translateY(-50%); border:1px solid #e8dff9; box-shadow:0 10px 30px #36226120; }
+.projects-carousel-controls .carousel-arrow:hover {transform:translateY(-50%) scale(1.07);}
+.carousel-arrow-prev { left:-18px; }.carousel-arrow-next { right:-18px; }
+.figo-whatsapp { width:56px;height:56px;min-height:56px;padding:0;background:#25d366;box-shadow:0 12px 32px #128c7e55; }
+.figo-whatsapp:hover {background:#1fbd5a;}
+@media(max-width:767px){.carousel-arrow-prev{left:2px}.carousel-arrow-next{right:2px}.projects-carousel-controls .carousel-arrow{width:38px;height:38px;top:45%;background:#fffffff2}.projects-carousel-controls .carousel-arrow:hover{background:#6d28d9}.figo-whatsapp{width:54px;height:54px;min-height:54px}}

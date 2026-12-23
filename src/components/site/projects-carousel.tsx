@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Scissors } from "lucide-react";
 import { useRef, useState } from "react";
 
 type Project = {
@@ -57,11 +57,12 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
 
   return (
     <div className="projects-carousel mt-14">
-      <div className="mb-5 flex items-center justify-end gap-2">
+      <div className="projects-carousel-stage">
+      <div className="projects-carousel-controls">
         <button
           type="button"
           onClick={() => goTo(activeIndex - 1)}
-          className="carousel-arrow"
+          className="carousel-arrow carousel-arrow-prev"
           aria-label="Projeto anterior"
         >
           <ArrowLeft className="size-4" />
@@ -69,7 +70,7 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
         <button
           type="button"
           onClick={() => goTo(activeIndex + 1)}
-          className="carousel-arrow"
+          className="carousel-arrow carousel-arrow-next"
           aria-label="Próximo projeto"
         >
           <ArrowRight className="size-4" />
@@ -81,8 +82,8 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
           <a
             key={project.title}
             href={project.href}
-            target="_blank"
-            rel="noreferrer"
+            target={project.href.startsWith("/") ? undefined : "_blank"}
+            rel={project.href.startsWith("/") ? undefined : "noreferrer"}
             className={`project-card project-${project.accent} group block`}
           >
             <div className="project-visual">
@@ -93,13 +94,13 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
                   <span className="bg-white/8" />
                 </div>
                 <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image
+                  {project.image ? <Image
                     src={project.image}
                     alt={`Prévia do projeto ${project.title}`}
                     fill
                     sizes="(min-width: 768px) 46vw, 86vw"
                     className="object-cover object-top transition duration-700 group-hover:scale-[1.035]"
-                  />
+                  /> : <div className="absolute inset-0 grid place-content-center gap-2 bg-[#213b2e] text-center text-white"><Scissors className="mx-auto size-12"/><strong className="text-3xl">{project.title}</strong><span className="text-sm text-green-100">Agenda · Equipe · Financeiro</span></div>}
                 </div>
               </div>
               <span className="project-open">
@@ -133,6 +134,7 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
             </div>
           </a>
         ))}
+      </div>
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-2" aria-label="Navegação dos projetos">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./site-interactions.css";
+import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://figosoftwares.com.br"),
@@ -56,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<FloatingWhatsApp /></body>
     </html>
   );
 }

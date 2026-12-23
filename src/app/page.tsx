@@ -75,34 +75,28 @@ const projects = [
     ],
   },
   {
-    title: "Royal",
-    company: "Gestão para barbearias",
-    description:
-      "Agendamento, serviços, equipe e visão financeira em uma experiência simples para quem atende e para quem administra.",
-    image: "/royal-dashboard.png",
-    href: "https://barbeariaroyal.vercel.app/",
-    accent: "amber",
-    tags: ["Sistema web", "Gestão", "Produção"],
+    title: "ERP Concessionária",
+    company: "Catálogo e gestão para lojas de veículos",
+    description: "Organize os veículos da loja, prepare anúncios e acompanhe clientes, vendas e financeiro em um só sistema.",
+    image: "/images/solutions/concessionaria/loja.jpg",
+    href: "/solucoes/concessionaria",
+    accent: "violet",
+    tags: ["Produto FIGO", "Catálogo", "Em desenvolvimento"],
     benefits: [
-      "Agenda e atendimentos organizados",
-      "Gestão de equipe e serviços",
-      "Acompanhamento financeiro simplificado",
+      "Cadastro de veículos com fotos e vídeos",
+      "Organização de clientes e vendas",
+      "Acompanhamento do fluxo de caixa",
     ],
   },
   {
-    title: "Palpitar",
-    company: "ERP para confeitaria",
-    description:
-      "Controle de estoque, vendas, clientes e relatórios para organizar a produção e acompanhar o crescimento do negócio.",
-    image: "/palpitar-dashboard.png",
-    href: "https://www.instagram.com/palpitarconfeitaria?igsh=d25mdXRjejk5bXpk",
-    accent: "pink",
-    tags: ["ERP", "Estoque", "Financeiro"],
-    benefits: [
-      "Estoque conectado às vendas",
-      "Visão clara da produção",
-      "Clientes e resultados centralizados",
-    ],
+    title: "BarberApp",
+    company: "Gestão para barbearias",
+    description: "Agenda, clientes, equipe, serviços e financeiro em um único painel.",
+    image: "/images/solutions/barberapp/barbershop.webp",
+    href: "/solucoes/barberapp",
+    accent: "amber",
+    tags: ["Produto FIGO", "SaaS", "R$ 99/mês"],
+    benefits: ["Agenda sem horários sobrepostos","Gestão por barbearia","Cobrança pelo Asaas"],
   },
   {
     title: "ANE",
@@ -472,6 +466,8 @@ export default function Portfolio() {
               <h3 className="footer-title">Soluções</h3>
               <div className="mt-5 grid gap-3">
                 <a href="https://atlas.figosoftwares.com.br" target="_blank" rel="noreferrer" className="footer-nav-link inline-flex items-center gap-1.5">Atlas <ArrowUpRight className="size-3.5" /></a>
+                <Link href="/solucoes/concessionaria" className="footer-nav-link">ERP Concessionária</Link>
+                <Link href="/solucoes/barberapp" className="footer-nav-link">BarberApp</Link>
                 <span className="text-sm leading-6 text-[#5d506b]">ERP completo para gestão de oficinas.</span>
               </div>
             </div>

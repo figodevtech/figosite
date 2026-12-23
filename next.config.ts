@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
+  turbopack: { root: path.resolve(__dirname) },
+  outputFileTracingRoot: path.resolve(__dirname),
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   async rewrites() {
     return {
@@ -14,6 +17,16 @@ const nextConfig: NextConfig = {
           source: "/",
           has: [{ type: "host", value: "atlas.localhost" }],
           destination: "/solucoes/atlas",
+        },
+        {
+          source: "/",
+          has: [{ type: "host", value: "concessionaria.figosoftwares.com.br" }],
+          destination: "/solucoes/concessionaria",
+        },
+        {
+          source: "/",
+          has: [{ type: "host", value: "concessionaria.localhost" }],
+          destination: "/solucoes/concessionaria",
         },
         {
           source: "/robots.txt",
