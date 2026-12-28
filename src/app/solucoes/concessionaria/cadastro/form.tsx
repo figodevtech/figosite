@@ -4,6 +4,7 @@ import Link from "next/link"
 import {ArrowRight,CheckCircle2} from "lucide-react"
 import {signUp} from "./actions"
 import {price} from "../plan"
+import {BarberAddressField} from "@/components/barber-address-field"
 
 const fields=[
   ["store","Nome da loja","text","Nome fantasia",100],
@@ -26,6 +27,7 @@ export function Form({barber=false,trialDays}:{barber?:boolean;trialDays:number|
           className="mt-1.5 block w-full rounded-xl border border-violet-200 bg-white p-3 font-normal outline-none focus:ring-2 focus:ring-violet-600"/>
       </label>)}
     </div>
+    {barber&&<BarberAddressField name="publicAddress" required inputClass="mt-1 block w-full rounded-xl border border-violet-200 bg-white p-3 outline-none focus:ring-2 focus:ring-violet-600" buttonClass="rounded-xl border border-violet-200 px-4 py-3 font-semibold text-violet-800 hover:bg-violet-50 disabled:opacity-60"/>}
     <label className="block text-sm font-semibold">Identificador da {business}
       <input name="slug" required minLength={3} maxLength={40} placeholder="premium" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,""))} className="mt-1 block w-full rounded-xl border border-violet-200 p-3 font-normal"/>
       {!barber&&<><span className="mt-2 block break-all font-normal text-violet-800">{slug||"premium"}.figosoftwares.com.br</span>
