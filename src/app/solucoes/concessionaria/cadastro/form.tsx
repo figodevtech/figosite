@@ -39,7 +39,8 @@ export function Form({barber=false,trialDays}:{barber?:boolean;trialDays:number|
       <span>Solicito a assinatura de {monthly} por {business}/mês e li a <Link className="underline" href="/politica-de-privacidade" target="_blank">política de privacidade</Link>.</span></label>
     {message&&<p role="alert" className="text-sm font-semibold text-red-700">{message}</p>}
     <button disabled={pending} className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-700 p-4 font-bold text-white hover:bg-violet-800 disabled:opacity-60">{pending?"Enviando…":trialDays&&trialDays>0?"Começar teste grátis":"Solicitar cadastro"}<ArrowRight size={18}/></button>
-    {barber&&<p className="text-sm text-slate-600">Use um e-mail ao qual o responsável tenha acesso. Enviaremos o link de confirmação para esse endereço.</p>}
-    <p className="text-sm leading-relaxed text-slate-600">{trialDays&&trialDays>0?`${trialDays} dias grátis após confirmar o cadastro. Depois, a mensalidade será cobrada pelo Asaas.`:"Confirme seu e-mail para consultar as condições e ativar a assinatura pelo Asaas."}</p>
+    {barber&&<p className="text-sm text-slate-600">Você usará o mesmo e-mail para confirmar o cadastro e entrar no BarberApp. Se ele for diferente do e-mail do CNPJ, a FIGO validará o vínculo com a empresa.</p>}
+    <p className="text-sm leading-relaxed text-slate-600">{trialDays&&trialDays>0?`${trialDays} dias grátis após ${barber?"o primeiro acesso":"confirmar o cadastro"}. Depois, a mensalidade será cobrada pelo Asaas.`:"Confirme seu e-mail para consultar as condições e ativar a assinatura pelo Asaas."}</p>
+    {barber&&<Link href="https://central.figosoftwares.com.br/cadastro/barberapp/retomar" className="text-sm underline">Já confirmou o e-mail? Retome a ativação</Link>}
   </form>
 }
